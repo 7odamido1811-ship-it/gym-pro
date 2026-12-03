@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GYM PRO | مساعدك الشخصي في الجيم</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- الهيدر ستايل iOS -->
+        <header class="ios-header">
+            <div class="header-title">
+                <span class="sub-date">نظام التدريب الذكي</span>
+                <h1>GYM <span>PRO</span></h1>
+            </div>
+            
+            <!-- زرار تبديل اللايت والدارك مود -->
+            <button class="theme-toggle" id="themeToggle" title="تغيير المظهر">
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+            </button>
+        </header>
+
+        <!-- بطاقة المؤقت الرئيسية (Timer Card) -->
+        <section class="glass-card timer-card">
+            <div class="status-pill" id="phaseBadge">
+                <i class="fa-solid fa-dumbbell"></i> <span id="phaseText">جاهز للتمرين</span>
+            </div>
+
+            <!-- الدائرة التفاعلية للوقت -->
+            <div class="timer-circle">
+                <svg class="progress-ring" width="210" height="210">
+                    <circle class="progress-ring__bg" stroke-width="10" fill="transparent" r="92" cx="105" cy="105"/>
+                    <circle class="progress-ring__circle" id="progressRing" stroke-width="10" fill="transparent" r="92" cx="105" cy="105"/>
+                </svg>
+                <div class="timer-display">
+                    <div class="time-digits" id="timeDisplay">02:00</div>
+                    <div class="current-ex-name" id="currentExerciseLabel">بنش بريس (Bench Press)</div>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم -->
+            <div class="timer-controls">
+                <button class="ios-btn secondary" id="resetBtn"><i class="fa-solid fa-rotate-right"></i></button>
+                <button class="ios-btn primary" id="startPauseBtn">
+                    <i class="fa-solid fa-play" id="playIcon"></i> <span id="playText">ابدأ</span>
+                </button>
+                <button class="ios-btn secondary" id="skipBtn" title="تخطي للمرحلة التالية"><i class="fa-solid fa-forward-step"></i></button>
+            </div>
+        </section>
+
+        <!-- إعدادات الوقت والنغمة الخاصة -->
+        <section class="glass-card settings-card">
+            <h3><i class="fa-solid fa-sliders"></i> إعدادات المؤقت والسماعة</h3>
+            
+            <div class="settings-grid">
+                <div class="input-group">
+                    <label>وقت التمرين (دقائق)</label>
+                    <input type="number" id="workMinutesInput" value="2" min="0.5" max="60" step="0.5">
+                </div>
+                <div class="input-group">
+                    <label>وقت الراحة (دقائق)</label>
+                    <input type="number" id="restMinutesInput" value="5" min="0.5" max="30" step="0.5">
+                </div>
+            </div>
+
+            <!-- اختيار نغمة مخصصة للسماعة -->
+            <div class="audio-picker">
+                <label for="customAudioInput" class="audio-upload-btn">
+                    <i class="fa-solid fa-headphones"></i>
+                    <span id="audioFileName">اختر نغمة التنبيه للسماعة (MP3/WAV)</span>
+                </label>
+                <input type="file" id="customAudioInput" accept="audio/*" hidden>
+                <button class="test-sound-btn" id="testSoundBtn" title="تجربة الصوت في السماعة">
+                    <i class="fa-solid fa-volume-high"></i> تجربة
+                </button>
+            </div>
+
+            <div class="voice-toggle">
+                <span>نطق اسم التمرين القادم في السماعة</span>
+                <label class="ios-switch">
+                    <input type="checkbox" id="voiceFeedbackToggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <!-- قائمة التمارين اليومية -->
+        <section class="glass-card workout-list-card">
+            <div class="list-header">
+                <h3><i class="fa-solid fa-list-check"></i> جدول تمارين اليوم</h3>
+                <span class="badge-count" id="exCount">4 تمارين</span>
+            </div>
+
+            <!-- إضافة تمرين جديد -->
+            <div class="add-ex-row">
+                <input type="text" id="newExInput" placeholder="اكتب اسم تمرين جديد...">
+                <button id="addExBtn"><i class="fa-solid fa-plus"></i></button>
+            </div>
+
+            <ul class="exercise-list" id="exerciseList">
+                <!-- التمارين بتتضاف هنا أوتوماتيك -->
+            </ul>
+        </section>
+
+        <!-- الهامش (Footer) باسمك كمطور -->
+        <footer class="dev-footer">
+            <p>تم التصميم والتطوير بكل شغف بواسطة</p>
+            <div class="dev-badge">
+                <i class="fa-solid fa-code"></i> <span>[اكتب اسمك هنا]</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
