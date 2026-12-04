@@ -8,10 +8,108 @@
     <link rel="icon" type="image/jpeg" href="gym.jpg">
     <link rel="apple-touch-icon" href="gym.jpg">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css?v=2">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=4">
+
+    <style>
+        .ico {
+            width: 1em;
+            height: 1em;
+            display: inline-block;
+            vertical-align: -0.14em;
+            flex-shrink: 0;
+        }
+        .ios-btn .ico,
+        .bubble-nav-btn .ico,
+        .add-ex-row button .ico,
+        .use-day-btn .ico,
+        .test-sound-btn .ico,
+        .delete-ex .ico {
+            width: 1.05em;
+            height: 1.05em;
+        }
+    </style>
 </head>
 <body>
+
+    <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+        <defs>
+            <symbol id="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </symbol>
+            <symbol id="ico-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.4 14.4 9.6 9.6"/>
+                <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/>
+                <path d="m21.5 21.5-1.4-1.4"/>
+                <path d="M3.9 3.9 2.5 2.5"/>
+                <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>
+            </symbol>
+            <symbol id="ico-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+            </symbol>
+            <symbol id="ico-play" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                <polygon points="6 4 20 12 6 20 6 4"/>
+            </symbol>
+            <symbol id="ico-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                <rect x="6" y="4" width="4" height="16" rx="1"/>
+                <rect x="14" y="4" width="4" height="16" rx="1"/>
+            </symbol>
+            <symbol id="ico-skip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none"/>
+                <line x1="19" y1="5" x2="19" y2="19"/>
+            </symbol>
+            <symbol id="ico-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+            </symbol>
+            <symbol id="ico-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                <line x1="16" x2="16" y1="2" y2="6"/>
+                <line x1="8" x2="8" y1="2" y2="6"/>
+                <line x1="3" x2="21" y1="10" y2="10"/>
+            </symbol>
+            <symbol id="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </symbol>
+            <symbol id="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </symbol>
+            <symbol id="ico-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" x2="12" y1="5" y2="19"/>
+                <line x1="5" x2="19" y1="12" y2="12"/>
+            </symbol>
+            <symbol id="ico-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/>
+                <line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/>
+                <line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/>
+                <line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/>
+            </symbol>
+            <symbol id="ico-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+            </symbol>
+            <symbol id="ico-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+            </symbol>
+            <symbol id="ico-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </symbol>
+            <symbol id="ico-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+            </symbol>
+            <symbol id="ico-stopwatch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8"/>
+                <path d="M12 9v4l2 2"/>
+                <path d="M5 3 2 6"/>
+                <path d="m22 6-3-3"/>
+                <path d="M10 2h4"/>
+            </symbol>
+        </defs>
+    </svg>
 
     <div class="app-container">
         <!-- الهيدر الثابت -->
@@ -22,7 +120,7 @@
             </div>
 
             <button class="theme-toggle" id="themeToggle" title="تغيير المظهر">
-                <i class="fa-solid fa-sun" id="themeIcon"></i>
+                <svg class="ico" id="themeIcon"><use href="#ico-sun"></use></svg>
             </button>
         </header>
 
@@ -31,7 +129,8 @@
             <section class="glass-card timer-card">
                 <div class="timer-top-meta">
                     <div class="status-pill" id="phaseBadge">
-                        <i class="fa-solid fa-dumbbell"></i> <span id="phaseText">جاهز للتمرين</span>
+                        <svg class="ico"><use href="#ico-dumbbell"></use></svg>
+                        <span id="phaseText">جاهز للتمرين</span>
                     </div>
                     <div class="sets-pill" id="setsCounterBadge">
                         مجموعة <span id="currentSetNum">1</span> / <span id="targetSetsNum">4</span>
@@ -58,13 +157,14 @@
                 <!-- أزرار التحكم الأساسية -->
                 <div class="timer-controls">
                     <button class="ios-btn secondary" id="resetBtn" title="إعادة ضبط">
-                        <i class="fa-solid fa-rotate-right"></i>
+                        <svg class="ico"><use href="#ico-reset"></use></svg>
                     </button>
                     <button class="ios-btn primary" id="startPauseBtn">
-                        <i class="fa-solid fa-play" id="playIcon"></i> <span id="playText">ابدأ</span>
+                        <svg class="ico" id="playIcon"><use href="#ico-play"></use></svg>
+                        <span id="playText">ابدأ</span>
                     </button>
                     <button class="ios-btn secondary" id="skipBtn" title="تخطي للمرحلة التالية">
-                        <i class="fa-solid fa-forward-step"></i>
+                        <svg class="ico"><use href="#ico-skip"></use></svg>
                     </button>
                 </div>
             </section>
@@ -72,7 +172,7 @@
             <!-- قائمة تمارين اليوم المختار -->
             <section class="glass-card workout-list-card">
                 <div class="list-header">
-                    <h3><i class="fa-solid fa-fire-flame-curved"></i> تمارين اليوم (<span id="timerDayName">السبت</span>)</h3>
+                    <h3><svg class="ico"><use href="#ico-flame"></use></svg> تمارين اليوم (<span id="timerDayName">السبت</span>)</h3>
                     <span class="badge-count" id="exCount">0 تمارين</span>
                 </div>
                 <ul class="exercise-list" id="timerExerciseList"></ul>
@@ -83,7 +183,7 @@
         <section class="page-view" id="page-schedule">
             <section class="glass-card schedule-card">
                 <div class="list-header">
-                    <h3><i class="fa-solid fa-calendar-days"></i> الجدول الأسبوعي</h3>
+                    <h3><svg class="ico"><use href="#ico-calendar"></use></svg> الجدول الأسبوعي</h3>
                     <span class="badge-count">السبت ← الخميس</span>
                 </div>
 
@@ -98,20 +198,20 @@
                 </div>
 
                 <div class="friday-notice">
-                    <i class="fa-solid fa-moon"></i>
+                    <svg class="ico"><use href="#ico-moon"></use></svg>
                     <span>الجمعة إجازة وراحة واستشفاء عضلي تلقائي (غير مدرج في أيام التمرين).</span>
                 </div>
 
                 <div class="day-actions-bar">
                     <strong id="selectedScheduleDayTitle">تمارين يوم السبت</strong>
                     <button class="use-day-btn" id="setActiveDayBtn">
-                        <i class="fa-solid fa-check"></i> تشغيل اليوم ده في التايمر
+                        <svg class="ico"><use href="#ico-check"></use></svg> تشغيل اليوم ده في التايمر
                     </button>
                 </div>
 
                 <div class="add-ex-row">
                     <input type="text" id="newExInput" placeholder="اكتب اسم تمرين لليوم ده...">
-                    <button id="addExBtn" title="إضافة تمرين"><i class="fa-solid fa-plus"></i></button>
+                    <button id="addExBtn" title="إضافة تمرين"><svg class="ico"><use href="#ico-plus"></use></svg></button>
                 </div>
 
                 <ul class="exercise-list" id="scheduleExerciseList"></ul>
@@ -121,7 +221,7 @@
         <!-- ==================== صفحة 3: النغمة والإعدادات ==================== -->
         <section class="page-view" id="page-audio">
             <section class="glass-card settings-card">
-                <h3><i class="fa-solid fa-sliders"></i> إعدادات الوقت والمجموعات</h3>
+                <h3><svg class="ico"><use href="#ico-sliders"></use></svg> إعدادات الوقت والمجموعات</h3>
 
                 <div class="settings-grid three-cols">
                     <div class="input-group">
@@ -140,16 +240,16 @@
             </section>
 
             <section class="glass-card settings-card">
-                <h3><i class="fa-solid fa-headphones"></i> نغمة التنبيه والصوت</h3>
+                <h3><svg class="ico"><use href="#ico-headphones"></use></svg> نغمة التنبيه والصوت</h3>
 
                 <div class="audio-picker">
                     <label for="customAudioInput" class="audio-upload-btn">
-                        <i class="fa-solid fa-music"></i>
+                        <svg class="ico"><use href="#ico-music"></use></svg>
                         <span id="audioFileName">اختر نغمة أو أغنية للسماعة (MP3/WAV)</span>
                     </label>
                     <input type="file" id="customAudioInput" accept="audio/*" hidden>
                     <button class="test-sound-btn" id="testSoundBtn" title="تجربة الصوت في السماعة">
-                        <i class="fa-solid fa-volume-high"></i> تجربة
+                        <svg class="ico"><use href="#ico-volume"></use></svg> تجربة
                     </button>
                 </div>
 
@@ -175,7 +275,7 @@
         <footer class="dev-footer">
             <p>DEVELOPED BY</p>
             <div class="dev-badge">
-                <i class="fa-solid fa-code"></i> <span>MAHMOUDVX</span>
+                <svg class="ico"><use href="#ico-code"></use></svg> <span>MAHMOUDVX</span>
             </div>
         </footer>
     </div>
@@ -183,24 +283,24 @@
     <!-- شريط البابل العايم (3 صفحات) -->
     <nav class="floating-bubble-dock" aria-label="التنقل بين الصفحات">
         <button class="bubble-nav-btn active" data-target="page-timer" title="التايمر">
-            <i class="fa-solid fa-stopwatch"></i>
+            <svg class="ico"><use href="#ico-stopwatch"></use></svg>
             <span>التايمر</span>
         </button>
         <button class="bubble-nav-btn" data-target="page-schedule" title="الجدول الأسبوعي">
-            <i class="fa-solid fa-calendar-week"></i>
+            <svg class="ico"><use href="#ico-calendar"></use></svg>
             <span>الجدول</span>
         </button>
         <button class="bubble-nav-btn" data-target="page-audio" title="النغمة والإعدادات">
-            <i class="fa-solid fa-headphones-simple"></i>
+            <svg class="ico"><use href="#ico-headphones"></use></svg>
             <span>النغمة</span>
         </button>
     </nav>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=4"></script>
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch((err) => {
+          navigator.serviceWorker.register('./sw.js?v=4').catch((err) => {
             console.error('SW failed:', err);
           });
         });
