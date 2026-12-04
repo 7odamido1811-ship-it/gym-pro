@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>GYM PRO | مساعدك الشخصي في الجيم</title>
-    
+
     <!-- ربط الأيقونة وملف التثبيت PWA -->
     <link rel="icon" type="image/jpeg" href="gym.jpg">
     <link rel="apple-touch-icon" href="gym.jpg">
@@ -22,7 +22,7 @@
                 <span class="sub-date">نظام التدريب الذكي</span>
                 <h1>GYM <span>PRO</span></h1>
             </div>
-            
+
             <!-- زرار تبديل اللايت والدارك مود -->
             <button class="theme-toggle" id="themeToggle" title="تغيير المظهر">
                 <i class="fa-solid fa-moon" id="themeIcon"></i>
@@ -60,7 +60,7 @@
         <!-- إعدادات الوقت والنغمة الخاصة -->
         <section class="glass-card settings-card">
             <h3><i class="fa-solid fa-sliders"></i> إعدادات المؤقت والسماعة</h3>
-            
+
             <div class="settings-grid">
                 <div class="input-group">
                     <label>وقت التمرين (دقائق)</label>
@@ -121,5 +121,14 @@
     </div>
 
     <script src="script.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch((err) => {
+            console.error('SW failed:', err);
+          });
+        });
+      }
+    </script>
 </body>
 </html>
