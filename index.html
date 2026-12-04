@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>GYM PRO | مساعدك الشخصي في الجيم</title>
 
-    <!-- ربط الأيقونة وملف التثبيت PWA -->
     <link rel="icon" type="image/jpeg" href="gym.jpg">
     <link rel="apple-touch-icon" href="gym.jpg">
     <link rel="manifest" href="manifest.json">
@@ -16,102 +15,164 @@
 <body>
 
     <div class="app-container">
-        <!-- الهيدر ستايل iOS -->
+        <!-- الهيدر الثابت -->
         <header class="ios-header">
             <div class="header-title">
-                <span class="sub-date">نظام التدريب الذكي</span>
+                <span class="sub-date" id="activeDaySubtitle">جدول اليوم: السبت</span>
                 <h1>GYM <span>PRO</span></h1>
             </div>
 
-            <!-- زرار تبديل اللايت والدارك مود -->
             <button class="theme-toggle" id="themeToggle" title="تغيير المظهر">
-                <i class="fa-solid fa-moon" id="themeIcon"></i>
+                <i class="fa-solid fa-sun" id="themeIcon"></i>
             </button>
         </header>
 
-        <!-- بطاقة المؤقت الرئيسية (Timer Card) -->
-        <section class="glass-card timer-card">
-            <div class="status-pill" id="phaseBadge">
-                <i class="fa-solid fa-dumbbell"></i> <span id="phaseText">جاهز للتمرين</span>
-            </div>
-
-            <!-- الدائرة التفاعلية للوقت -->
-            <div class="timer-circle">
-                <svg class="progress-ring" width="210" height="210">
-                    <circle class="progress-ring__bg" stroke-width="10" fill="transparent" r="92" cx="105" cy="105"/>
-                    <circle class="progress-ring__circle" id="progressRing" stroke-width="10" fill="transparent" r="92" cx="105" cy="105"/>
-                </svg>
-                <div class="timer-display">
-                    <div class="time-digits" id="timeDisplay">02:00</div>
-                    <div class="current-ex-name" id="currentExerciseLabel">بنش بريس (Bench Press)</div>
+        <!-- ==================== صفحة 1: التايمر ==================== -->
+        <main class="page-view active" id="page-timer">
+            <section class="glass-card timer-card">
+                <div class="timer-top-meta">
+                    <div class="status-pill" id="phaseBadge">
+                        <i class="fa-solid fa-dumbbell"></i> <span id="phaseText">جاهز للتمرين</span>
+                    </div>
+                    <div class="sets-pill" id="setsCounterBadge">
+                        مجموعة <span id="currentSetNum">1</span> / <span id="targetSetsNum">4</span>
+                    </div>
                 </div>
-            </div>
 
-            <!-- أزرار التحكم -->
-            <div class="timer-controls">
-                <button class="ios-btn secondary" id="resetBtn"><i class="fa-solid fa-rotate-right"></i></button>
-                <button class="ios-btn primary" id="startPauseBtn">
-                    <i class="fa-solid fa-play" id="playIcon"></i> <span id="playText">ابدأ</span>
-                </button>
-                <button class="ios-btn secondary" id="skipBtn" title="تخطي للمرحلة التالية"><i class="fa-solid fa-forward-step"></i></button>
-            </div>
+                <div class="timer-circle">
+                    <svg class="progress-ring" width="216" height="216">
+                        <circle class="progress-ring__bg" stroke-width="10" fill="transparent" r="95" cx="108" cy="108"/>
+                        <circle class="progress-ring__circle" id="progressRing" stroke-width="10" fill="transparent" r="95" cx="108" cy="108"/>
+                    </svg>
+                    <div class="timer-display">
+                        <div class="time-digits" id="timeDisplay">02:00</div>
+                        <div class="current-ex-name" id="currentExerciseLabel">بنش بريس (Bench Press)</div>
+                    </div>
+                </div>
+
+                <!-- أزرار تعديل الوقت السريع -->
+                <div class="quick-adjust-row">
+                    <button class="pill-adjust-btn" id="minus30Btn">-30 ثانية</button>
+                    <button class="pill-adjust-btn" id="plus30Btn">+30 ثانية</button>
+                </div>
+
+                <!-- أزرار التحكم الأساسية -->
+                <div class="timer-controls">
+                    <button class="ios-btn secondary" id="resetBtn" title="إعادة ضبط">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                    <button class="ios-btn primary" id="startPauseBtn">
+                        <i class="fa-solid fa-play" id="playIcon"></i> <span id="playText">ابدأ</span>
+                    </button>
+                    <button class="ios-btn secondary" id="skipBtn" title="تخطي للمرحلة التالية">
+                        <i class="fa-solid fa-forward-step"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- قائمة تمارين اليوم المختار -->
+            <section class="glass-card workout-list-card">
+                <div class="list-header">
+                    <h3><i class="fa-solid fa-fire-flame-curved"></i> تمارين اليوم (<span id="timerDayName">السبت</span>)</h3>
+                    <span class="badge-count" id="exCount">0 تمارين</span>
+                </div>
+                <ul class="exercise-list" id="timerExerciseList"></ul>
+            </section>
+        </main>
+
+        <!-- ==================== صفحة 2: الجدول الأسبوعي ==================== -->
+        <section class="page-view" id="page-schedule">
+            <section class="glass-card schedule-card">
+                <div class="list-header">
+                    <h3><i class="fa-solid fa-calendar-days"></i> الجدول الأسبوعي</h3>
+                    <span class="badge-count">السبت ← الخميس</span>
+                </div>
+
+                <!-- أزرار الأيام (السبت للخميس فقط، الجمعة راحة) -->
+                <div class="days-strip" id="daysStrip">
+                    <button class="day-chip active" data-day="sat">السبت</button>
+                    <button class="day-chip" data-day="sun">الأحد</button>
+                    <button class="day-chip" data-day="mon">الإثنين</button>
+                    <button class="day-chip" data-day="tue">الثلاثاء</button>
+                    <button class="day-chip" data-day="wed">الأربعاء</button>
+                    <button class="day-chip" data-day="thu">الخميس</button>
+                </div>
+
+                <div class="friday-notice">
+                    <i class="fa-solid fa-moon"></i>
+                    <span>الجمعة إجازة وراحة واستشفاء عضلي تلقائي (غير مدرج في أيام التمرين).</span>
+                </div>
+
+                <div class="day-actions-bar">
+                    <strong id="selectedScheduleDayTitle">تمارين يوم السبت</strong>
+                    <button class="use-day-btn" id="setActiveDayBtn">
+                        <i class="fa-solid fa-check"></i> تشغيل اليوم ده في التايمر
+                    </button>
+                </div>
+
+                <div class="add-ex-row">
+                    <input type="text" id="newExInput" placeholder="اكتب اسم تمرين لليوم ده...">
+                    <button id="addExBtn" title="إضافة تمرين"><i class="fa-solid fa-plus"></i></button>
+                </div>
+
+                <ul class="exercise-list" id="scheduleExerciseList"></ul>
+            </section>
         </section>
 
-        <!-- إعدادات الوقت والنغمة الخاصة -->
-        <section class="glass-card settings-card">
-            <h3><i class="fa-solid fa-sliders"></i> إعدادات المؤقت والسماعة</h3>
+        <!-- ==================== صفحة 3: النغمة والإعدادات ==================== -->
+        <section class="page-view" id="page-audio">
+            <section class="glass-card settings-card">
+                <h3><i class="fa-solid fa-sliders"></i> إعدادات الوقت والمجموعات</h3>
 
-            <div class="settings-grid">
-                <div class="input-group">
-                    <label>وقت التمرين (دقائق)</label>
-                    <input type="number" id="workMinutesInput" value="2" min="0.5" max="60" step="0.5">
+                <div class="settings-grid three-cols">
+                    <div class="input-group">
+                        <label>التمرين (د)</label>
+                        <input type="number" id="workMinutesInput" value="2" min="0.5" max="60" step="0.5">
+                    </div>
+                    <div class="input-group">
+                        <label>الراحة (د)</label>
+                        <input type="number" id="restMinutesInput" value="5" min="0.5" max="30" step="0.5">
+                    </div>
+                    <div class="input-group">
+                        <label>المجموعات</label>
+                        <input type="number" id="targetSetsInput" value="4" min="1" max="15" step="1">
+                    </div>
                 </div>
-                <div class="input-group">
-                    <label>وقت الراحة (دقائق)</label>
-                    <input type="number" id="restMinutesInput" value="5" min="0.5" max="30" step="0.5">
+            </section>
+
+            <section class="glass-card settings-card">
+                <h3><i class="fa-solid fa-headphones"></i> نغمة التنبيه والصوت</h3>
+
+                <div class="audio-picker">
+                    <label for="customAudioInput" class="audio-upload-btn">
+                        <i class="fa-solid fa-music"></i>
+                        <span id="audioFileName">اختر نغمة أو أغنية للسماعة (MP3/WAV)</span>
+                    </label>
+                    <input type="file" id="customAudioInput" accept="audio/*" hidden>
+                    <button class="test-sound-btn" id="testSoundBtn" title="تجربة الصوت في السماعة">
+                        <i class="fa-solid fa-volume-high"></i> تجربة
+                    </button>
                 </div>
-            </div>
 
-            <!-- اختيار نغمة مخصصة للسماعة -->
-            <div class="audio-picker">
-                <label for="customAudioInput" class="audio-upload-btn">
-                    <i class="fa-solid fa-headphones"></i>
-                    <span id="audioFileName">اختر نغمة التنبيه للسماعة (MP3/WAV)</span>
-                </label>
-                <input type="file" id="customAudioInput" accept="audio/*" hidden>
-                <button class="test-sound-btn" id="testSoundBtn" title="تجربة الصوت في السماعة">
-                    <i class="fa-solid fa-volume-high"></i> تجربة
-                </button>
-            </div>
+                <div class="voice-toggle">
+                    <span>نطق اسم التمرين القادم في السماعة</span>
+                    <label class="ios-switch">
+                        <input type="checkbox" id="voiceFeedbackToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
 
-            <div class="voice-toggle">
-                <span>نطق اسم التمرين القادم في السماعة</span>
-                <label class="ios-switch">
-                    <input type="checkbox" id="voiceFeedbackToggle" checked>
-                    <span class="slider"></span>
-                </label>
-            </div>
+                <div class="voice-toggle">
+                    <span>إبقاء الشاشة مضاءة أثناء التمرين</span>
+                    <label class="ios-switch">
+                        <input type="checkbox" id="wakeLockToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </section>
         </section>
 
-        <!-- قائمة التمارين اليومية -->
-        <section class="glass-card workout-list-card">
-            <div class="list-header">
-                <h3><i class="fa-solid fa-list-check"></i> جدول تمارين اليوم</h3>
-                <span class="badge-count" id="exCount">4 تمارين</span>
-            </div>
-
-            <!-- إضافة تمرين جديد -->
-            <div class="add-ex-row">
-                <input type="text" id="newExInput" placeholder="اكتب اسم تمرين جديد...">
-                <button id="addExBtn"><i class="fa-solid fa-plus"></i></button>
-            </div>
-
-            <ul class="exercise-list" id="exerciseList">
-                <!-- التمارين بتتضاف هنا أوتوماتيك -->
-            </ul>
-        </section>
-
-        <!-- الهامش (Footer) باسمك كمطور -->
+        <!-- الحقوق ثابتة في أسفل كل صفحة -->
         <footer class="dev-footer">
             <p>DEVELOPED BY</p>
             <div class="dev-badge">
@@ -119,6 +180,22 @@
             </div>
         </footer>
     </div>
+
+    <!-- شريط البابل العايم (3 صفحات) -->
+    <nav class="floating-bubble-dock" aria-label="التنقل بين الصفحات">
+        <button class="bubble-nav-btn active" data-target="page-timer" title="التايمر">
+            <i class="fa-solid fa-stopwatch"></i>
+            <span>التايمر</span>
+        </button>
+        <button class="bubble-nav-btn" data-target="page-schedule" title="الجدول الأسبوعي">
+            <i class="fa-solid fa-calendar-week"></i>
+            <span>الجدول</span>
+        </button>
+        <button class="bubble-nav-btn" data-target="page-audio" title="النغمة والإعدادات">
+            <i class="fa-solid fa-headphones-simple"></i>
+            <span>النغمة</span>
+        </button>
+    </nav>
 
     <script src="script.js"></script>
     <script>
